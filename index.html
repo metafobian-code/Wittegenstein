@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLIEGENGLAS.exe</title>
+<meta name="description" content="FLIEGENGLAS.exe — net art sobre Wittgenstein: la mosca, la botella cazamoscas (§309) y el escarabajo en la caja (§293).">
+<meta property="og:title" content="FLIEGENGLAS.exe">
+<meta property="og:image" content="preview.png">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#75f94c;cursor:none;font-family:"Times New Roman",Times,serif;
+    -webkit-user-select:none;user-select:none;touch-action:none}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px)}
+  .cur{position:fixed;left:0;top:0;width:12px;height:19px;pointer-events:none;z-index:40;will-change:transform}
+  #marq{position:fixed;top:0;left:0;right:0;z-index:30;background:#000;color:#75f94c;font:15px "Courier New",monospace;
+    white-space:nowrap;overflow:hidden;padding:3px 0}
+  #marq span{display:inline-block;padding-left:100%;animation:m 42s linear infinite}
+  @keyframes m{to{transform:translateX(-100%)}}
+  #bar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#c0c0c0;border-top:2px solid #fff;
+    font:12px Tahoma,Verdana,sans-serif;display:flex;gap:6px;padding:2px 4px;color:#000}
+  #bar div{border:1px solid;border-color:#808080 #fff #fff #808080;padding:1px 6px;white-space:nowrap}
+  #bar .grow{flex:1;overflow:hidden;text-overflow:ellipsis}
+  #snd{cursor:none}
+  .win{position:fixed;z-index:45;width:290px;background:#c0c0c0;font:12px Tahoma,Verdana,sans-serif;color:#000;
+    border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px 0 #000}
+  .win .t{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;padding:3px 4px;
+    display:flex;justify-content:space-between;align-items:center;user-select:none}
+  .win .t b{background:#c0c0c0;color:#000;width:14px;height:12px;line-height:11px;text-align:center;font-size:10px;
+    border:1px solid;border-color:#fff #404040 #404040 #fff;cursor:none}
+  .win .c{display:flex;gap:10px;padding:14px 12px 8px;align-items:flex-start}
+  .win .ic{flex:none;width:32px;height:32px;border-radius:50%;background:#ff0;border:1px solid #000;
+    font:bold 22px Georgia,serif;text-align:center;line-height:31px}
+  .win .q{font-style:italic;color:#333;margin-top:4px;font-size:11px}
+  .win .bs{display:flex;justify-content:center;gap:8px;padding:6px 0 12px}
+  .win button{font:12px Tahoma,Verdana,sans-serif;min-width:76px;padding:3px;background:#c0c0c0;
+    border:2px solid;border-color:#fff #404040 #404040 #fff;cursor:none;color:#000}
+  .win button:active{border-color:#404040 #fff #fff #404040}
+  #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60;transition:opacity .9s}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="marq"><span>
+  ★ BIENVENIDO A LA HOMEPAGE DE LUDWIG WITTGENSTEIN ★ última actualización: 29.04.1951 ★ ERROR: la mosca no encuentra la salida ★
+  ¿Cuál es tu objetivo en filosofía? ★ esta página se ve mejor con Netscape Navigator 3.0 a 800×600 ★ Käfer Käfer Käfer Käfer ★
+  nadie puede ver tu escarabajo ★ Bertrand Russell no sabe si sigues vivo ★ firma mi libro de visitas ★ under construction ★
+</span></div>
+
+<style>
+  #quote{position:fixed;left:3vw;bottom:8vh;z-index:35;pointer-events:none;color:#000;max-width:30vw}
+  #quote q{display:block;font:italic 700 clamp(60px,10vw,170px)/.85 "Times New Roman",Times,serif;quotes:none;
+    text-shadow:-3px 0 #f00,3px 0 #00f;animation:qg 4s steps(1) infinite}
+  #quote cite{display:block;margin-top:12px;font:15px/1.35 "Courier New",monospace;font-style:normal;background:#000;color:#75f94c;padding:4px 7px}
+  #quote small{display:block;margin-top:5px;font:12px "Courier New",monospace;color:#0a3a00}
+  @keyframes qg{0%,86%{transform:none;text-shadow:-3px 0 #f00,3px 0 #00f}88%{transform:translate(6px,-2px) skewX(-8deg);text-shadow:-12px 0 #f00,10px 0 #00f}91%{transform:translate(-4px,1px);text-shadow:8px 0 #f00,-8px 0 #00f}94%{transform:none}}
+  @media (min-width:1024px){#quote cite{font-size:18px}#quote small{font-size:14px}}
+  @media (max-width:1099px){#quote{display:none}}
+  #quote{max-width:440px}
+</style>
+<div id="quote"><q>§309</q>
+  <cite>«Der Fliege den Ausweg aus dem Fliegenglas zeigen.»</cite>
+  <small>— L. Wittgenstein, Philosophische Untersuchungen, 1953<br>retrato: 1929 (tramado, embotellado)</small></div>
+
+<style>
+  #boxwin{position:fixed;z-index:36;right:2.5vw;bottom:44px;width:min(470px,95vw)}
+  #boxwin .in{padding:10px 12px 12px}
+  #boxwin p{margin:0 0 10px;font-size:12px;line-height:1.35}
+  #boxwin p b{font:italic 700 13px "Times New Roman",serif}
+  #boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+  #boxes.locked .box{opacity:.45}
+  #lock{position:absolute;inset:-4px;display:grid;place-items:center;font:bold 12px Tahoma,sans-serif;color:#800000;pointer-events:none;z-index:2}
+  #boxes:not(.locked) #lock{display:none}
+  #lock span{background:#ffffe1;border:1px solid #000;padding:4px 8px}
+  .box{position:relative;height:74px;padding:0;background:none;border:0;cursor:none;font:inherit;color:#000}
+  .box .l{position:absolute;left:6%;right:6%;top:6px;height:9px;background:#d7b98a;border:1px solid #000;transform-origin:0 100%;transition:transform .35s}
+  .box .b{position:absolute;left:10%;right:10%;top:16px;height:36px;background:#c9a56c;border:1px solid #000;
+    display:grid;place-items:center;font:11px Tahoma,Verdana,sans-serif;letter-spacing:-.02em;overflow:hidden;white-space:nowrap}
+  .box .o{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:11px Tahoma,sans-serif;color:#333;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .box.me .o{color:#0000ee;font-weight:bold;text-decoration:underline}
+  .box.me .b{outline:2px dotted #0000ee;outline-offset:1px}
+  .box.open .l{transform:rotate(-55deg)}
+  .box.shake{animation:sh .35s}
+  @keyframes sh{20%{transform:translate(-3px,1px) rotate(-3deg)}40%{transform:translate(3px,-1px) rotate(3deg)}60%{transform:translate(-2px,0)}80%{transform:translate(2px,0)}}
+  .box .x{position:absolute;left:10%;right:10%;top:16px;height:36px;background:#000;opacity:0}
+  .box.peek .x{animation:px .7s steps(2)}
+  @keyframes px{0%,100%{opacity:0}10%,90%{opacity:1}}
+  @media (max-width:899px){#boxwin{left:2.5vw;right:2.5vw;width:auto;bottom:34px}#boxwin p{display:none}.box{height:64px}.box .b{font-size:10px}}
+  @media (min-width:900px){#boxwin{left:2.5vw;right:auto;top:56px;bottom:auto;width:440px}}
+  @media (min-width:1024px){.box{height:84px}.box .b{height:42px;font-size:12px}.box .x{height:42px}#boxwin p{font-size:13px}}
+</style>
+<div class="win" id="boxwin"><div class="t"><span>Schachteln.exe — §293</span><b>_</b></div>
+  <div class="in">
+    <p><b>«Niemand kann je in die Schachtel des Andern schaun.»</b><br>Cada quien tiene una caja con algo que llama «escarabajo». Solo su dueño puede ver lo que hay dentro.</p>
+    <div id="boxes" class="locked"><div id="lock"><span>La mosca sigue en la botella.</span></div></div>
+  </div>
+</div>
+
+<style>
+  #mine{z-index:47;width:min(320px,92vw);left:50%;top:50%;transform:translate(-50%,-50%)}
+  #mine[hidden]{display:none}
+  #mine .in{padding:10px 12px 12px}
+  #bug{display:block;width:100%;height:auto;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;image-rendering:pixelated}
+  #desc{display:flex;gap:6px;margin-top:10px}
+  #din{flex:1;min-width:0;font:16px Tahoma,Verdana,sans-serif;padding:3px 5px;border:2px solid;border-color:#808080 #fff #fff #808080;
+    background:#fff;cursor:text;-webkit-user-select:text;user-select:text}
+  #mmsg{margin:8px 0 0;min-height:2.8em;font-size:11px;color:#333}
+  @media (min-width:1024px){#mine{width:380px;font-size:14px}#mmsg{font-size:13px}}
+</style>
+<div class="win" id="mine" hidden><div class="t"><span>tu_caja.bmp</span><b id="mx">×</b></div>
+  <div class="in">
+    <canvas id="bug" width="240" height="150"></canvas>
+    <form id="desc"><input id="din" placeholder="¿Qué hay en tu caja?" autocomplete="off" maxlength="40"><button>Meter</button></form>
+    <p id="mmsg">Solo tú puedes verlo.</p>
+  </div>
+</div>
+
+<style>
+  #reveal{position:fixed;z-index:44;left:50%;top:44%;transform:translate(-50%,-50%);width:min(760px,92vw);text-align:center;pointer-events:none;
+    opacity:0;transition:opacity 1s}
+  #reveal.on{opacity:1}
+  #reveal q{display:block;font:italic 700 clamp(30px,5vw,68px)/1 "Times New Roman",Times,serif;color:#000;quotes:"«" "»";
+    text-shadow:-3px 0 #f00,3px 0 #00f}
+  #reveal cite{display:inline-block;margin-top:12px;font:15px "Courier New",monospace;font-style:normal;background:#000;color:#75f94c;padding:3px 8px}
+  #again{position:fixed;z-index:44;left:50%;transform:translateX(-50%)}
+  #again[hidden]{display:none}
+  #toasts{position:fixed;top:34px;right:12px;z-index:46;display:flex;flex-direction:column;gap:8px;width:min(330px,80vw);pointer-events:none}
+  .toast{pointer-events:auto;cursor:none;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(245,245,250,.8);
+    backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 8px 30px rgba(0,0,0,.18);
+    font:13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#111;animation:tin .45s cubic-bezier(.2,.9,.3,1.2)}
+  .toast .av{flex:none;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#00e5ff,#7a5cff);color:#fff;font:700 15px sans-serif;display:grid;place-items:center}
+  .toast b{display:block;font-weight:600}.toast span{color:#555}
+  .toast.out{transition:opacity .5s,transform .5s;opacity:0;transform:translateX(30px)}
+  @keyframes tin{from{opacity:0;transform:translateY(-20px) scale(.96)}}
+  @media (min-width:1024px){#toasts{width:390px;top:44px;right:18px}.toast{font-size:15px;padding:12px 15px}.toast .av{width:42px;height:42px}
+    #marq{font-size:19px;padding:5px 0}#bar{font-size:15px;padding:4px 6px}.win{width:360px;font-size:15px}.win .q{font-size:13px}.win button{font-size:15px;min-width:96px}
+    .cur svg{transform:scale(1.6);transform-origin:0 0}}
+</style>
+<div id="reveal"><q>Mostrarle a la mosca la salida de la botella cazamoscas.</q><cite>— Investigaciones filosóficas, §309</cite></div>
+<div class="win" id="again" hidden style="width:auto"><div class="bs" style="padding:6px 8px"><button id="againb">↺ Volver a la botella</button></div></div>
+
+<style>
+  #chat{position:fixed;right:12px;bottom:34px;z-index:47;width:min(350px,calc(100vw - 24px));height:min(500px,58vh);display:flex;flex-direction:column;
+    border-radius:22px;overflow:hidden;background:rgba(250,250,252,.9);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);
+    box-shadow:0 20px 60px rgba(0,0,0,.3);font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#111;animation:tin .4s cubic-bezier(.2,.9,.3,1.2)}
+  #chat[hidden]{display:none}
+  #chat header{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.6)}
+  #chat .gav{display:flex}#chat .gav i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px sans-serif;font-style:normal;border:2px solid #fff}
+  #chat .gav i+i{margin-left:-10px}
+  .avR{background:linear-gradient(135deg,#8a8f98,#3b3f46)}.avL{background:linear-gradient(135deg,#00e5ff,#7a5cff)}
+  #chat header b{display:block}#chat header span{font-size:12px;color:#2a9d4b}
+  #chx{margin-left:auto;border:0;background:rgba(0,0,0,.07);width:30px;height:30px;border-radius:50%;font-size:18px;line-height:1;cursor:none;color:#333}
+  #msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:5px}
+  .bm{max-width:80%;padding:8px 12px;border-radius:18px;background:#e6e6eb;align-self:flex-start;animation:pop .25s ease-out;overflow-wrap:anywhere}
+  .bm.L{background:#d9d2ff}
+  .bm.me{align-self:flex-end;background:#0a84ff;color:#fff}
+  .bm.sys{align-self:center;background:none;color:#777;font-size:11px;text-align:center;padding:2px}
+  .who{font-size:11px;color:#888;margin:6px 0 0 10px}
+  .bm.gl{text-shadow:-1.5px 0 #f00,1.5px 0 #00f}
+  .typing{display:flex;gap:4px;padding:12px 14px}.typing i{width:7px;height:7px;border-radius:50%;background:#999;animation:dot 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{50%{transform:translateY(-4px);opacity:.4}}@keyframes pop{from{transform:scale(.85);opacity:0}}
+  #chform{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(0,0,0,.08)}
+  #chin{flex:1;min-width:0;border:1px solid rgba(0,0,0,.15);border-radius:18px;padding:8px 14px;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:#fff;color:#111;outline:none;cursor:text;-webkit-user-select:text;user-select:text}
+  #chin:focus{border-color:#0a84ff}
+  #chform button{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:#0a84ff;color:#fff;font-size:18px;cursor:none}
+  @media (min-width:1024px){#chat{width:410px;height:min(600px,70vh);font-size:16px;bottom:44px;right:18px}.who{font-size:13px}.bm.sys{font-size:13px}}
+</style>
+<div id="chat" hidden>
+  <header><div class="gav"><i class="avR">B</i><i class="avL">L</i></div><div><b>Cambridge</b><span>Bertrand Russell, Ludwig y tú</span></div><button id="chx" aria-label="Cerrar chat">×</button></header>
+  <div id="msgs"></div>
+  <form id="chform"><input id="chin" placeholder="Pregúntales algo…" autocomplete="off" maxlength="300"><button aria-label="Enviar">↑</button></form>
+</div>
+<style>
+  .zettel{position:fixed;z-index:38;width:180px;padding:10px 12px 12px;background:#fbf8ef;border:1px solid #d6cfbb;
+    box-shadow:2px 3px 0 rgba(0,0,0,.18);font:12px/1.35 "Courier New",monospace;color:#111;cursor:none;touch-action:none;
+    transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .4s}
+  .zettel b{display:block;font:italic 700 15px "Times New Roman",serif;margin-bottom:4px}
+  .zettel::before{content:"";position:absolute;top:-8px;left:50%;width:46px;height:16px;margin-left:-23px;background:rgba(255,255,220,.7);
+    border:1px solid rgba(0,0,0,.08);transform:rotate(-3deg)}
+  .zettel.drag{box-shadow:6px 10px 0 rgba(0,0,0,.22)}
+  .zettel.cut{clip-path:polygon(0 0,100% 0,100% 84%,92% 92%,84% 84%,76% 92%,68% 84%,60% 92%,52% 84%,44% 92%,36% 84%,28% 92%,20% 84%,12% 92%,4% 84%,0 90%)}
+  .zettel.gone{opacity:0;pointer-events:none}
+  #ztb{cursor:none}
+  @media (min-width:1024px){.zettel{width:220px;font-size:14px}.zettel b{font-size:18px}}
+  @media (max-width:600px){#bar .vis{display:none}.zettel{width:150px;font-size:11px}}
+</style>
+<div id="toasts"></div>
+<div id="flash"></div>
+
+<div id="bar">
+  <div id="st" class="grow">Listo, pero la mosca sigue en la botella.</div>
+  <div id="ztb" role="button" tabindex="0">✂ Zettel</div>
+  <div id="snd" role="button" tabindex="0">🔇 Sonido</div>
+  <div>Salidas: <span id="esc">0</span></div>
+  <div class="vis">Visitante nº <span id="cnt">000293</span></div>
+  <div id="clk">--:--</div>
+</div>
+
+<canvas id="cv" style="position:fixed;inset:0;z-index:20;pointer-events:none"></canvas>
+<canvas id="fc" style="position:fixed;inset:0;z-index:55;pointer-events:none"></canvas>
+
+<script>
+{
+const IMG_D = "dither.png", IMG_G = "gris.jpg";
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d'), fc = $('fc'), fctx = fc.getContext('2d');
+let W, H, dpr, B = {}, segs = [], poly = [], cone = [], clip;
+let intact = true, shards = [], clarity = 0, escapes = 0, reform = 0, glitch = 0, showCone = 0;
+const fly = {x:0, y:0, vx:0, vy:0, ang:0, flap:0};
+const ptr = {x:null, y:null};
+const hits = [];
+let state = 'in', tIn = performance.now();
+const imgD = new Image(), imgG = new Image();
+const chan = {};
+
+/* ---------- geometría ---------- */
+function prof(t){
+  if (t < .1) return .17;
+  if (t < .28){ const u=(t-.1)/.18; return .17 + .33*(1-Math.cos(u*Math.PI))/2; }
+  if (t < .88){ const u=(t-.28)/.6; return .5 + .025*Math.sin(u*Math.PI); }
+  const u=(t-.88)/.12; return .5 - .08*u*u;
+}
+function layout(){
+  dpr = Math.min(2, devicePixelRatio||1); W = innerWidth; H = innerHeight;
+  [cv,fc].forEach(c=>{ c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px'; });
+  const narrow = W < 900;
+  const top = $('marq').offsetHeight + (narrow ? 40 : 56);
+  const bot = narrow ? H - $('boxwin').offsetHeight - 34 - 26 : H - $('bar').offsetHeight - 30;
+  let bh = bot-top, bw = bh*.66;
+  const maxW = narrow ? W*.86 : W*.42;
+  if (bw > maxW){ bw = maxW; bh = bw/.66; }
+  const cx = narrow ? W/2 : 18 + bw*.56;
+  const colL = cx + bw*.56 + 26;
+  $('boxwin').style.left = narrow ? '' : colL+'px';
+  $('quote').style.left = narrow ? '' : colL+'px';
+  B = {cx: cx, top: top + ((bot-top)-bh)/2, w: bw, h: bh}; B.bottom = B.top + B.h;
+  const X = r => B.cx + r*B.w, Y = t => B.top + t*B.h, R = [], L = [], N = 44;
+  for (let i=0;i<=N;i++){ const t=i/N; R.push([X(prof(t)),Y(t)]); L.push([X(-prof(t)),Y(t)]); }
+  const fr=[X(.2),Y(1)], fl=[X(-.2),Y(1)], ar=[X(.035),Y(.6)], al=[X(-.035),Y(.6)];
+  segs = [];
+  for (let i=0;i<N;i++){ segs.push([...R[i],...R[i+1]]); segs.push([...L[i],...L[i+1]]); }
+  segs.push([...L[0],...R[0]], [...R[N],...fr], [...L[N],...fl], [...fr,...ar], [...fl,...al]);
+  poly = [...R, fr, ar, al, fl, ...L.slice().reverse()];
+  cone = [fr, ar, al, fl];
+  clip = new Path2D(); R.forEach((p,i)=> i?clip.lineTo(...p):clip.moveTo(...p));
+  L.slice().reverse().forEach(p=>clip.lineTo(...p)); clip.closePath();
+  $('again').style.top = (B.bottom - 64) + 'px'; $('again').style.left = B.cx + 'px';
+  if (intact) putInside();
+}
+function putInside(){ fly.x = B.cx + (Math.random()-.5)*B.w*.3; fly.y = B.top + B.h*.25; fly.vx = fly.vy = 0; }
+function inPoly(x,y,P){ let c=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const [xi,yi]=P[i],[xj,yj]=P[j];
+  if(((yi>y)!==(yj>y)) && x < (xj-xi)*(y-yi)/(yj-yi)+xi) c=!c; } return c; }
+function cross(ax,ay,bx,by,cx_,cy,dx,dy){ const d=(bx-ax)*(dy-cy)-(by-ay)*(dx-cx_); if(!d) return false;
+  const u=((cx_-ax)*(dy-cy)-(cy-ay)*(dx-cx_))/d, v=((cx_-ax)*(by-ay)-(cy-ay)*(bx-ax))/d; return u>=0&&u<=1&&v>=0&&v<=1; }
+function segDist(px,py,s){ const [x1,y1,x2,y2]=s, dx=x2-x1, dy=y2-y1, l=dx*dx+dy*dy||1;
+  let t=((px-x1)*dx+(py-y1)*dy)/l; t=Math.max(0,Math.min(1,t)); return Math.hypot(px-(x1+t*dx), py-(y1+t*dy)); }
+
+/* ---------- mosca ---------- */
+function step(){
+  const n = performance.now();
+  const tx = ptr.x ?? B.cx + Math.sin(n/900)*B.w*.3, ty = ptr.y ?? B.top + B.h*.35 + Math.cos(n/700)*B.h*.15;
+  let ax = (tx-fly.x)*.012 + (Math.random()-.5)*1.6, ay = (ty-fly.y)*.012 + (Math.random()-.5)*1.6;
+  if (intact && state==='in') ay -= .2;
+  fly.vx = fly.vx*.88 + ax; fly.vy = fly.vy*.88 + ay;
+  const sp = Math.hypot(fly.vx,fly.vy); if (sp>11){ fly.vx*=11/sp; fly.vy*=11/sp; }
+  for (let k=0;k<2;k++){
+    const nx = fly.x+fly.vx/2, ny = fly.y+fly.vy/2; let hit = null;
+    if (intact) for (const s of segs){ if (cross(fly.x,fly.y,nx,ny,...s) || segDist(nx,ny,s)<3){ hit=s; break; } }
+    if (hit){
+      const dx=hit[2]-hit[0], dy=hit[3]-hit[1], l=Math.hypot(dx,dy)||1, nX=-dy/l, nY=dx/l, dot=fly.vx*nX+fly.vy*nY;
+      fly.vx=(fly.vx-2*dot*nX)*.55; fly.vy=(fly.vy-2*dot*nY)*.55;
+      if (Math.abs(dot)>2.5){ hits.push({x:nx,y:ny,r:2,a:1}); SFX.tic(Math.abs(dot)); glitch = Math.max(glitch, Math.min(.5, Math.abs(dot)*.06)); }
+      break;
+    }
+    fly.x = nx; fly.y = ny;
+  }
+  fly.x = Math.max(4,Math.min(W-4,fly.x)); fly.y = Math.max(4,Math.min(H-4,fly.y));
+  if (Math.hypot(fly.vx,fly.vy)>.6) fly.ang = Math.atan2(fly.vy,fly.vx);
+  fly.flap++; updateState(); Buzz.set(Math.hypot(fly.vx,fly.vy));
+}
+let hint = 0;
+function updateState(){
+  if (!intact) return;
+  const s = inPoly(fly.x,fly.y,poly) ? 'in' : inPoly(fly.x,fly.y,cone) ? 'cone' : 'out';
+  if (s===state){
+    if (s==='in'){ const t=(performance.now()-tIn)/1000;
+      if (t>20 && hint<1){ hint=1; toast(TOASTS.hint1); }
+      if (t>42 && hint<2){ hint=2; popup(HINTPOP); } }
+    return;
+  }
+  state = s;
+  if (s==='cone') setStatus('Estás en el embudo. Sigue bajando.');
+  if (s==='in'){ tIn = performance.now(); setStatus('Otra vez dentro de la botella.'); }
+  if (s==='out') escape();
+}
+function escape(){
+  escapes++; $('esc').textContent = escapes; intact = false; glitch = 1.4;
+  shards = segs.map(s=>{ const mx=(s[0]+s[2])/2; return {s:s.slice(),x:0,y:0,r:0,vx:(mx-B.cx)*.02+(Math.random()-.5)*3,vy:-2-Math.random()*4,vr:(Math.random()-.5)*.2}; });
+  SFX.shatter();
+  const f=$('flash'); f.style.transition='none'; f.style.opacity=.9;
+  requestAnimationFrame(()=>{ f.style.transition='opacity 1.2s'; f.style.opacity=0; });
+  $('reveal').classList.add('on'); setTimeout(()=>$('reveal').classList.remove('on'), 5200);
+  setTimeout(()=>{ $('again').hidden=false; }, 2500);
+  $('boxes').classList.remove('locked');
+  setStatus(escapes===1 ? 'Saliste. Ahora puedes abrir las cajas.' : 'Saliste otra vez.');
+  setTimeout(()=>toast(TOASTS.out), 1800);
+  if (!chatOpened) setTimeout(()=>{ if (!chatOpened) openChat(); }, 4500);
+  hudLines = HUDTXT();
+}
+$('againb').onclick = ()=>{ $('again').hidden = true; reform = 1; SFX.win(); setStatus('Los mismos puntos, recorridos de nuevo desde otra dirección.'); };
+function setStatus(s){ $('st').textContent = s; clearTimeout(setStatus.t);
+  setStatus.t = setTimeout(()=>$('st').textContent = intact ? 'Listo, pero la mosca sigue en la botella.' : 'Listo. La mosca anda suelta.', 4000); }
+
+/* ---------- glitch RGB del retrato ---------- */
+function tinted(img, color){
+  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(img,0,0);
+  x.globalCompositeOperation='multiply'; x.fillStyle=color; x.fillRect(0,0,c.width,c.height);
+  x.globalCompositeOperation='destination-in'; x.drawImage(img,0,0); return c;
+}
+const off = document.createElement('canvas'), offx = off.getContext('2d');
+function makeChans(){
+  if (!imgD.naturalWidth || !imgG.naturalWidth || chan.d) return;
+  chan.d = ['#f00','#0f0','#00f'].map(c=>tinted(imgD,c));
+  chan.g = ['#f00','#0f0','#00f'].map(c=>tinted(imgG,c));
+  off.width = imgD.naturalWidth; off.height = imgD.naturalHeight;
+}
+
+/* ---------- HUD ---------- */
+const fmt = s => String(s/60|0).padStart(2,'0')+':'+String(s%60|0).padStart(2,'0');
+const HUDTXT = () => [
+  'MOSCA DETECTADA  conf 0.'+(96+Math.random()*3|0),
+  intact ? 'SALIDA: no encontrada' : 'SALIDA: encontrada ('+escapes+')',
+  'EN LA BOTELLA: '+(intact ? fmt((performance.now()-tIn)/1000) : '--:--'),
+  'ESCARABAJO: privado (8 cajas)',
+  'SUJETO: L.W. 1889–1951  match '+(70+Math.random()*9).toFixed(1)+'%',
+];
+let hudLines = HUDTXT(), hudTick = 0;
+function drawHUD(t){
+  const C='#00e5ff', M='#ff2bd6', bx=B.cx-B.w*.56, by=B.top-14, bw=B.w*1.12, bh=B.h+28, L=30;
+  ctx.save(); ctx.lineWidth=1.5; ctx.strokeStyle=C; ctx.beginPath();
+  [[bx,by,1,1],[bx+bw,by,-1,1],[bx,by+bh,1,-1],[bx+bw,by+bh,-1,-1]].forEach(([x,y,sx,sy])=>{ ctx.moveTo(x+sx*L,y); ctx.lineTo(x,y); ctx.lineTo(x,y+sy*L); });
+  ctx.stroke();
+  const sy = by + ((t/18)%bh), gr = ctx.createLinearGradient(0,sy-40,0,sy);
+  gr.addColorStop(0,'rgba(0,229,255,0)'); gr.addColorStop(1,'rgba(0,229,255,.28)');
+  ctx.fillStyle=gr; ctx.fillRect(bx,sy-40,bw,40); ctx.fillStyle=C; ctx.fillRect(bx,sy,bw,1.5);
+  if (showCone>0){ showCone--; ctx.strokeStyle=M; ctx.lineWidth=3; ctx.setLineDash([6,4]); ctx.beginPath();
+    cone.forEach((p,i)=> i?ctx.lineTo(...p):ctx.moveTo(...p)); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font='bold 13px "Courier New",monospace'; ctx.fillStyle=M; ctx.fillText('↓ SALIDA', cone[2][0]-30, cone[2][1]-10); }
+  if (++hudTick % 30 === 0) hudLines = HUDTXT();
+  const fs = W>=1024 ? 14 : 12; ctx.font = fs+'px "Courier New",monospace';
+  const maxw = Math.max(...hudLines.map(s=>ctx.measureText(s).width))+10, outside = false;
+  hudLines.forEach((s,i)=>{ const y = (outside ? by+bh*.18 : by+8) + i*(fs+5), w = ctx.measureText(s).width+10, x0 = outside ? bx+bw+8 : bx+6;
+    ctx.fillStyle='rgba(0,0,0,.75)'; ctx.fillRect(x0,y,w,fs+3); ctx.fillStyle = i===1 ? M : C; ctx.fillText(s,x0+5,y+fs-1); });
+  ctx.restore();
+}
+
+/* ---------- dibujo ---------- */
+function draw(t){
+  step(); makeChans();
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+  const g = ctx.createRadialGradient(B.cx,B.top,0,B.cx,B.top,B.w*.8);
+  g.addColorStop(0,'rgba(255,255,230,.55)'); g.addColorStop(1,'rgba(255,255,230,0)');
+  ctx.fillStyle=g; ctx.fillRect(B.cx-B.w,B.top-B.w*.8,B.w*2,B.w*1.6);
+  clarity += ((intact?0:1)-clarity)*.03;
+  const gl = glitch + (Math.random()<.01 ? .5 : 0);
+  if (chan.d){
+    const ih=B.h*1.02, iw=ih*.77, ix=B.cx-iw/2, iy=B.top-B.h*.01;
+    ctx.save(); ctx.clip(clip);
+    const sharp = clarity < .5, img = sharp ? imgD : imgG, ch = sharp ? chan.d : chan.g;
+    ctx.imageSmoothingEnabled = !sharp;
+    if (gl < .05) ctx.drawImage(img,ix,iy,iw,ih);
+    else {
+      offx.clearRect(0,0,off.width,off.height); offx.globalCompositeOperation='lighter';
+      const o = gl*24;
+      offx.drawImage(ch[0], -o*Math.random(), (Math.random()-.5)*o*.3); offx.drawImage(ch[1],0,0); offx.drawImage(ch[2], o*Math.random(), (Math.random()-.5)*o*.3);
+      offx.globalCompositeOperation='source-over';
+      ctx.drawImage(off,ix,iy,iw,ih);
+    }
+    ctx.restore();
+    if (gl > .05){
+      const n = 2 + gl*12|0;
+      for (let i=0;i<n;i++){ const y=B.top+Math.random()*B.h, h=2+Math.random()*24*gl, dx=(Math.random()-.5)*140*gl;
+        ctx.drawImage(cv, (B.cx-B.w*.6)*dpr, y*dpr, B.w*1.2*dpr, h*dpr, B.cx-B.w*.6+dx, y, B.w*1.2, h); }
+      if (Math.random()<gl*.5){ ctx.fillStyle = Math.random()<.5 ? '#75f94c' : '#ff00ff';
+        ctx.fillRect(B.cx-B.w*.5+Math.random()*B.w, B.top+Math.random()*B.h, 10+Math.random()*100*gl, 2+Math.random()*8); }
+    }
+  }
+  if (intact){
+    ctx.strokeStyle='#000'; ctx.lineWidth=2; ctx.beginPath();
+    segs.forEach(s=>{ ctx.moveTo(s[0],s[1]); ctx.lineTo(s[2],s[3]); }); ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,.75)'; ctx.lineWidth=4; ctx.beginPath();
+    for (let t2=.32;t2<.8;t2+=.02){ const x=B.cx-(prof(t2)-.07)*B.w, y=B.top+t2*B.h; t2===.32?ctx.moveTo(x,y):ctx.lineTo(x,y); } ctx.stroke();
+    ctx.fillStyle='#6b5a45'; ctx.strokeStyle='#000'; ctx.lineWidth=1.5;
+    ctx.fillRect(B.cx-B.w*.15,B.top-B.h*.045,B.w*.3,B.h*.05); ctx.strokeRect(B.cx-B.w*.15,B.top-B.h*.045,B.w*.3,B.h*.05);
+    ctx.strokeStyle='#000'; ctx.lineWidth=2; ctx.beginPath();
+    [[-.38,-.42],[.38,.42]].forEach(([a,b])=>{ ctx.moveTo(B.cx+a*B.w,B.bottom); ctx.lineTo(B.cx+b*B.w,B.bottom+12); }); ctx.stroke();
+  } else {
+    ctx.strokeStyle='#000'; ctx.lineWidth=2;
+    shards.forEach(p=>{
+      if (reform){ p.x*=.9; p.y*=.9; p.r*=.9; } else { p.vy+=.35; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; }
+      const [x1,y1,x2,y2]=p.s, mx=(x1+x2)/2+p.x, my=(y1+y2)/2+p.y, hx=(x2-x1)/2, hy=(y2-y1)/2, c=Math.cos(p.r), s=Math.sin(p.r);
+      if (my>H+60 && !reform) return;
+      ctx.beginPath(); ctx.moveTo(mx-hx*c+hy*s,my-hx*s-hy*c); ctx.lineTo(mx+hx*c-hy*s,my+hx*s+hy*c); ctx.stroke();
+    });
+    if (reform && Math.abs(shards[0].y)<1 && Math.abs(shards[shards.length-1].y)<1){
+      reform=0; intact=true; state='in'; hint=0; tIn=performance.now(); putInside(); SFX.tic(8); glitch=.8;
+      $('boxes').classList.add('locked'); hudLines = HUDTXT();
+    }
+  }
+  drawHUD(t||0);
+  glitch *= .93;
+  fctx.setTransform(dpr,0,0,dpr,0,0); fctx.clearRect(0,0,W,H);
+  for (let i=hits.length-1;i>=0;i--){ const h=hits[i]; h.r+=1.4; h.a-=.05; if (h.a<=0){ hits.splice(i,1); continue; }
+    fctx.strokeStyle=`rgba(255,255,255,${h.a})`; fctx.lineWidth=1.5; fctx.beginPath(); fctx.arc(h.x,h.y,h.r,0,7); fctx.stroke(); }
+  fctx.strokeStyle='#ff2bd6'; fctx.lineWidth=1.2; fctx.strokeRect(fly.x-16,fly.y-16,32,32);
+  fctx.font='bold 10px "Courier New",monospace'; fctx.fillStyle='#ff2bd6'; fctx.fillText('mosca', fly.x-16, fly.y-20);
+  drawFly();
+  requestAnimationFrame(draw);
+}
+function drawFly(){
+  const c=fctx, s=W<760?1:1.4;
+  c.save(); c.translate(fly.x,fly.y); c.rotate(fly.ang); c.scale(s,s);
+  const f = fly.flap%2 ? 1 : .55;
+  c.fillStyle='rgba(220,235,255,.7)'; c.strokeStyle='#000'; c.lineWidth=.6;
+  c.beginPath(); c.ellipse(-2,-4*f,5,2.4,-.5,0,7); c.fill(); c.stroke();
+  c.beginPath(); c.ellipse(-2,4*f,5,2.4,.5,0,7); c.fill(); c.stroke();
+  c.fillStyle='#050505'; c.strokeStyle='#fff'; c.lineWidth=.8;
+  c.beginPath(); c.ellipse(-1,0,5.5,3,0,0,7); c.fill(); c.stroke();
+  c.beginPath(); c.arc(5,0,2.6,0,7); c.fill(); c.stroke();
+  c.fillStyle='#c0201a'; c.fillRect(5.6,-2.2,1.6,1.6); c.fillRect(5.6,.6,1.6,1.6);
+  c.restore();
+}
+
+/* ---------- cursores falsos ---------- */
+const ARROW = '<svg viewBox="0 0 12 19" width="12" height="19"><path d="M.5 .5v15.6l3.7-3.6 2.4 5.6 2.5-1-2.4-5.5h5.1z" fill="#fff" stroke="#000"/></svg>';
+const HAND = '<svg viewBox="0 0 17 22" width="17" height="22"><path d="M5 1.5c1 0 1.6.7 1.6 1.6V10l.3-1.6c1.4-.4 2.3.3 2.4 1.3.9-.6 2.2-.3 2.4.9 1-.6 2.4 0 2.4 1.2V16c0 3-2 5.5-5 5.5H8c-2 0-3.2-1-4.3-2.6L.8 14.3c-.6-1 .7-2.2 1.7-1.4l1 1V3.1c0-.9.5-1.6 1.5-1.6z" fill="#fff" stroke="#000"/></svg>';
+const curs = [];
+for (let i=0;i<16;i++){
+  const el=document.createElement('div'); el.className='cur'; el.innerHTML = Math.random()<.2 ? HAND : ARROW; document.body.appendChild(el);
+  curs.push({el, x:Math.random()*innerWidth, y:Math.random()*innerHeight, tx:0, ty:0, sp:.015+Math.random()*.035, wait:0, tap:0, glass:0});
+}
+function pick(c){
+  const r=Math.random();
+  if (r<.4 && intact && segs.length){ const s=segs[Math.random()*segs.length|0]; c.tx=s[0]+(s[0]<B.cx?-6:6); c.ty=s[1]; c.glass=1; }
+  else if (r<.55){ c.tx=fly.x+(Math.random()-.5)*60; c.ty=fly.y+(Math.random()-.5)*60; c.glass=0; }
+  else { c.tx=Math.random()*W; c.ty=Math.random()*H; c.glass=0; }
+}
+function stepCurs(){
+  curs.forEach(c=>{
+    if (c.wait>0){ c.wait--; if(!c.wait) pick(c); }
+    else { c.x+=(c.tx-c.x)*c.sp+(Math.random()-.5); c.y+=(c.ty-c.y)*c.sp+(Math.random()-.5);
+      if (Math.hypot(c.tx-c.x,c.ty-c.y)<3){ c.wait=30+Math.random()*120|0; if (c.glass && intact){ c.tap=8; hits.push({x:c.x,y:c.y,r:1,a:.7}); SFX.tic(2); } } }
+    const s = c.tap>0 ? .8 : 1; if (c.tap>0) c.tap--;
+    c.el.style.transform=`translate(${c.x}px,${c.y}px) scale(${s})`;
+  });
+  requestAnimationFrame(stepCurs);
+}
+
+/* ---------- ventanas Win95 ---------- */
+const POPS = [
+  ['Fliegenglas.exe: la mosca lleva %t en la botella.', '¿Desea seguir chocando contra el vidrio?'],
+  ['Advertencia: este juego de lenguaje no tiene reglas fijas.', 'Las reglas se aprenden jugando.'],
+  ['Error: no se encontró «dolor» en tu caja.', 'Solo se encontró la palabra.'],
+  ['Philosophische Untersuchungen.doc está siendo usado por otro proceso.', 'Ese proceso es la gramática.'],
+  ['¿Cuál es tu objetivo en filosofía?', 'Respuesta esperada: mostrarle algo a una mosca.'],
+  ['Russell.exe: sin noticias de L. Wittgenstein desde agosto de 1914.', 'Estado: desconocido. Como el contenido de una caja.'],
+  ['Error: «Piccadilly» significa algo distinto para cada usuario.', 'Russell sugiere un lenguaje lógicamente perfecto. No disponible.'],
+];
+const HINTPOP = ['Las moscas vuelan hacia la luz.', 'La salida no está arriba. ¿Mostrar la salida?'];
+let wins = 0;
+function placeWin(w){ const x0 = W>=900 ? B.cx+B.w*.56+10 : 16; w.style.left=(x0+Math.random()*Math.max(10,W-x0-380))+'px'; w.style.top=(40+Math.random()*Math.max(10,H*.5))+'px'; }
+function popup(msg){
+  if (wins >= 5) return;
+  const [m,q] = msg || POPS[Math.random()*POPS.length|0];
+  const w=document.createElement('div'); w.className='win'; placeWin(w);
+  w.innerHTML=`<div class="t"><span>Fliegenglas.exe</span><b>×</b></div><div class="c"><div class="ic">!</div><div class="m"></div></div>
+    <div class="bs"><button data-a="ok">Aceptar</button><button data-a="out">Mostrar salida</button></div>`;
+  const mm = w.querySelector('.m'); mm.textContent = m.replace('%t', fmt((performance.now()-tIn)/1000));
+  const qq = document.createElement('div'); qq.className='q'; qq.textContent = q; mm.appendChild(qq);
+  document.body.appendChild(w); wins++; SFX.win(); glitch = Math.max(glitch,.5);
+  const close=()=>{ w.remove(); wins--; };
+  w.querySelector('.t b').onclick=close; w.querySelector('[data-a=ok]').onclick=close;
+  w.querySelector('[data-a=out]').onclick=()=>{ close(); showCone = 240; setStatus('La salida es el embudo de abajo.'); SFX.lid(); };
+}
+function boxPop(o){
+  if (wins >= 5) return;
+  const w=document.createElement('div'); w.className='win'; placeWin(w);
+  w.innerHTML=`<div class="t"><span>Schachteln.exe</span><b>×</b></div><div class="c"><div class="ic" style="background:#e22;color:#fff">×</div><div class="m"></div></div>
+    <div class="bs"><button>Aceptar</button></div>`;
+  const mm=w.querySelector('.m'); mm.textContent=`No puedes mirar en la caja de ${o}.`;
+  const qq=document.createElement('div'); qq.className='q'; qq.textContent=SAYS[o]; mm.appendChild(qq);
+  document.body.appendChild(w); wins++; SFX.win();
+  const close=()=>{ w.remove(); wins--; };
+  w.querySelector('.t b').onclick=close; w.querySelector('button').onclick=close;
+}
+
+/* ---------- notificaciones ---------- */
+const TOASTS = {
+  hint1:['M','Mosca.ai','sigo yendo hacia la luz y no salgo'],
+  russell:['B','Bertrand Russell','¿Ludwig? No sé nada de ti desde 1914'],
+  out:['L','Ludwig','te mostró la salida. ¿Te quedas fuera?'],
+  list:[
+
+    ['T','Tractatus 2.0','actualización disponible · 7 proposiciones'],
+    ['!','Nuevo inicio de sesión','Cambridge, Reino Unido · 1929'],
+    ['K','Käfer','alguien dijo tu nombre sin mirarte'],
+    ['M','Mosca.ai','¿la botella también es un juego de lenguaje?'],
+    ['✓','Verificado','eres humano según tu conducta'],
+    ['✂','Ludwig','dejó unos papelitos en la barra de abajo: ✂ Zettel'],
+  ]};
+let ti = 0;
+function toast(t){
+  const [a,b,s] = t || TOASTS.list[ti++ % TOASTS.list.length];
+  const box=$('toasts'), el=document.createElement('div'); el.className='toast';
+  el.innerHTML='<div class="av"></div><div><b></b><span></span></div>';
+  el.querySelector('.av').textContent=a; el.querySelector('b').textContent=b; el.querySelector('span').textContent=s;
+  el.onclick=()=>{ el.remove(); if (a==='B'||a==='L') openChat(); };
+  box.prepend(el); SFX.toast(); while (box.children.length>3) box.lastChild.remove();
+  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>el.remove(),500); }, 6000);
+}
+
+
+/* ---------- chat con Russell ---------- */
+const NAMES = {R:'Bertrand Russell', L:'Ludwig Wittgenstein', R59:'Bertrand Russell'};
+const SCRIPT = [
+  ['sys','Mensajes anteriores · Cambridge, 1911'],
+  ['L','No puedo afirmar que no haya un rinoceronte en esta habitación.'],
+  ['R','Ludwig, miré debajo de todas las mesas. No hay ninguno.'],
+  ['L','Lo único que existe son las proposiciones afirmadas.'],
+  ['R','Todavía no decido si eres un genio o un necio.'],
+  ['sys','Bertrand Russell creó el grupo «Cambridge» · Londres, 1918'],
+  ['R','¿Ludwig? No sé nada de ti desde agosto de 1914.'],
+  ['R','Ni siquiera sé si estás vivo.'],
+  ['typingL'],
+  ['sys','Ludwig dejó de escribir.'],
+  ['R','Voy a dar ocho conferencias con ideas que te debo. Si algo sale mal, la culpa es mía.'],
+  ['R','Una advertencia: en filosofía hay que partir de algo tan obvio que da pena decirlo y llegar a algo tan raro que nadie lo crea.'],
+  ['R','En Harvard defendí que hay hechos negativos y casi provoco un motín.'],
+  ['sys','1919 · campo de prisioneros, Cassino'],
+  ['L','Estoy vivo. Prisionero en Italia. Escribí un libro.'],
+  ['L','Creo que resolví nuestros problemas de una vez por todas.'],
+  ['R','¿Todos? Muy tuyo. Yo ya di las conferencias. Dije que las ideas eran tuyas.'],
+  ['R','El mundo contiene hechos. Si analizas lo suficiente llegas a átomos lógicos: una manchita de color, un sonido.'],
+  ['L','¿Y los hechos negativos? ¿Como el rinoceronte que no está?'],
+  ['R','No empieces otra vez con el rinoceronte.'],
+  ['L','Lo que se puede mostrar no se puede decir.'],
+  ['R','Eso suena a misticismo, Ludwig.'],
+  ['L','De lo que no se puede hablar, mejor callarse.'],
+  ['R','Para alguien que dice eso, hablas bastante sobre lo que no se puede decir.'],
+  ['sys','1922'],
+  ['R','Te escribí la introducción del Tractatus.'],
+  ['L','Leída en alemán, solo quedan superficialidad y malentendidos.'],
+  ['R','De nada.'],
+  ['sys','1929 · Cambridge, examen de doctorado'],
+  ['R','Moore y yo tenemos que examinarte. Nunca vi nada tan absurdo.'],
+  ['L','No se preocupen. Sé que nunca lo van a entender.'],
+  ['L','Por cierto: tus libros de lógica deberían ir en tapas rojas, para que todos los lean. Los de divulgación, en azules, para que nadie los lea.'],
+  ['R','Gracias. Supongo.'],
+  ['sys','1930s · Cambridge'],
+  ['R','«El actual rey de Francia es calvo» es falso, porque no hay rey. Problema resuelto.'],
+  ['L','¿Y «Moisés no existió»? Puede querer decir muchas cosas distintas. No hay un análisis que esté esperando a que lo encuentres.'],
+  ['R','Siempre hay un análisis. Lo vago se vuelve preciso si trabajas.'],
+  ['L','Un concepto de bordes borrosos sigue siendo un concepto. A veces la foto borrosa es justo la que necesitas.'],
+  ['sys','29.04.1951 · Ludwig: «Diles que he tenido una vida maravillosa.»'],
+  ['sys','1953 · mensajes programados (Investigaciones filosóficas, póstumo)'],
+  ['L','Bertie. Tus «individuos» y mis «objetos» eran lo mismo: piezas simples que nadie ha visto nunca.'],
+  ['R','¿Y ahora qué? ¿Ya no hay átomos?'],
+  ['L','Piensa en dos albañiles. Uno grita «¡losa!» y el otro le pasa una losa. Eso ya es un lenguaje completo.'],
+  ['R','Eso es un lenguaje para albañiles, no para lógicos.'],
+  ['L','El significado de una palabra es su uso. No una cosa pegada a ella.'],
+  ['R','Para mí, el único nombre propio de verdad es «esto».'],
+  ['L','Cuando un filósofo mira fijo algo y repite «esto, esto», el lenguaje se fue de vacaciones.'],
+  ['R','¿Qué tienen en común todos los juegos, entonces? Dame una definición.'],
+  ['L','No pienses: mira. Vas a ver parecidos que se cruzan, como entre los miembros de una familia.'],
+  ['L','Un lenguaje privado no sería un lenguaje. No habría manera de saber si lo usas bien.'],
+  ['R','«Rojo» solo se entiende viendo cosas rojas. Lo que yo veo es mío.'],
+  ['L','Imagina que cada uno tiene una caja con algo que llama «escarabajo». Nadie puede mirar la del otro.'],
+  ['R','Yo sí sé lo que hay en la mía. La conozco directamente.'],
+  ['L','Entonces da igual lo que haya. La caja podría estar vacía y seguirías diciendo «escarabajo».'],
+  ['R','¿Y para qué sirve una filosofía así?'],
+  ['L','No explica nada. Deja todo como está. Solo le muestra a la mosca la salida.'],
+  ['sys','1959'],
+  ['R59','Tu filosofía nueva me parece una manera elegante de dejar de pensar en serio.'],
+  ['R59','Al segundo Wittgenstein no le encuentro nada interesante. Al primero sí.'],
+  ['sys','Ludwig vio el mensaje.'],
+  ['sys','1970 · Bertrand Russell salió del grupo.'],
+  ['sys','Quedas tú. Pregúntales lo que quieras: todavía contestan.'],
+];
+const REPLIES = {
+  R:['Defíneme eso con precisión y te contesto.','Todo es vago hasta que intentas precisarlo.','¿Has estado en Piccadilly? Entonces no hablamos de lo mismo.',
+     'De lo único que no dudo es de esta mancha de color.','Lo único que nombro de verdad es «esto».','Principia tiene sintaxis y nada de vocabulario. Como esta conversación.',
+     'Eso es un hecho complejo. Hay que descomponerlo.','Dudo de casi todo, pero no de que ahora mismo veo algo.','Si no puedes analizarlo, todavía no sabes qué dijiste.',
+     'Mejor construir con lo que conocemos que inventar entidades que no.','Un lenguaje lógicamente perfecto sería insoportable. Por suerte no hablamos en él.','Ludwig diría que esto es un juego. Yo digo que es un error.'],
+  L:['No pienses: mira cómo se usa.','Eso es otro juego de lenguaje.','¿Tu rojo es mi rojo? No hace falta saberlo para jugar.',
+     'La mosca sigue en la botella.','Lo que hay en tu caja no entra en el juego.','Bertie, deja de buscar átomos.',
+     'Una regla no te dice sola cómo seguirla.','Si un león hablara, no lo entenderíamos.','El lenguaje no se fue de vacaciones: tú lo mandaste.',
+     'Lo que dices tiene sentido si alguien puede usarlo contigo.','¿Hay un rinoceronte aquí? No puedo descartarlo.','Deja todo como está. Solo mira mejor.'],
+};
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const msgs = $('msgs');
+let chatTok = 0, chatOpened = false, lastWho = '';
+function addMsg(text, who){
+  if (who && who!=='me' && who!=='sys' && who!==lastWho){ const n=document.createElement('div'); n.className='who'; n.textContent=NAMES[who]; msgs.appendChild(n); }
+  lastWho = who;
+  const d=document.createElement('div');
+  d.className = 'bm ' + (who==='me' ? 'me' : who==='sys' ? 'sys' : who[0]) + (Math.random()<.18 && who!=='me' && who!=='sys' ? ' gl' : '');
+  d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+}
+async function typing(ms, tok){
+  const t=document.createElement('div'); t.className='bm typing'; t.innerHTML='<i></i><i></i><i></i>';
+  msgs.appendChild(t); msgs.scrollTop=msgs.scrollHeight; await sleep(ms); t.remove(); return tok===chatTok;
+}
+async function say2(who, text, tok){
+  if (who==='sys'){ addMsg(text,'sys'); return true; }
+  if (!await typing(700 + text.length*24 + Math.random()*500, tok)) return false;
+  addMsg(text, who); SFX.msg(); glitch = Math.max(glitch,.3); return true;
+}
+async function openChat(){
+  chatOpened = true; const tok = ++chatTok;
+  $('chat').hidden = false; msgs.innerHTML = ''; lastWho = '';
+  for (const [who,text] of SCRIPT){
+    if (who==='typingL'){ if (!await typing(4200, tok)) return; continue; }
+    if (!await say2(who, text, tok)) return;
+    if (tok!==chatTok) return; await sleep(300);
+  }
+}
+$('chx').onclick = ()=>{ chatTok++; $('chat').hidden = true; };
+/* ---------- respuestas a las preguntas del visitante ---------- */
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const pk = a => a[Math.random()*a.length|0];
+const KB = [
+  {k:['hola','quien eres','quienes son','quienes eres','buenas','presentate'],
+   R:['Bertrand Russell. Lógico, pacifista y aficionado a las discusiones largas. Pregúntame algo preciso.'],
+   L:['Ludwig. Escribí dos libros, y el segundo dice que el primero estaba mal.']},
+  {k:['rojo','color','verde','azul','amarillo','negro','blanco'],
+   R:['«Rojo» no se aprende en un diccionario: se aprende viendo cosas rojas. Es conocimiento directo.','Si defines el rojo como cierta longitud de onda, ya cambiaste de proposición. Un ciego entiende la definición, no el rojo.'],
+   L:['Si tu rojo y el mío fueran distintos por dentro, nada cambiaría en cómo usamos «rojo». Esa diferencia no juega ningún papel.','Aprendiste «rojo» señalando muestras junto con otros. La muestra es parte del lenguaje, no algo escondido en tu cabeza.']},
+  {k:['caja','escarabajo','privad','mente','interior','dentro de','conciencia'],
+   R:['Mi escarabajo lo conozco directamente. El tuyo solo puedo inferirlo por tu conducta.','Lo privado es lo más seguro que tengo. Todo lo demás es inferencia.'],
+   L:['La cosa en la caja no forma parte del juego. La caja podría estar vacía.','Si nadie puede comprobarlo, decir que tu escarabajo es igual al mío no significa nada.']},
+  {k:['dolor','duele','sufr','sentir','siento','sensacion','emocion','triste'],
+   R:['Tu dolor es un dato que solo tú tienes. Yo veo tu conducta e infiero el resto.'],
+   L:['Decir «me duele» no describe un objeto interior: ocupa el lugar del quejido.','Si alguien se queja, lo consuelas. No le pides pruebas de lo que hay en su caja.']},
+  {k:['lenguaje','palabra','significa','nombre','idioma','decir','frase','hablar'],
+   R:['Una proposición se entiende entendiendo sus palabras, y los hechos la hacen verdadera o falsa.','En un lenguaje lógicamente perfecto habría una palabra por cada cosa simple. El nuestro, por suerte, no es así.'],
+   L:['El significado de una palabra es su uso en el lenguaje.','Las palabras son herramientas, como un martillo o unas tenazas. No todas sirven para lo mismo.']},
+  {k:['verdad','verdader','falso','hecho','realidad','real ','mundo','existe','existir','existencia'],
+   R:['El mundo contiene hechos, y las creencias son verdaderas o falsas según esos hechos.','Hay hechos negativos. En Harvard casi provoco un motín por decirlo.'],
+   L:['De joven dije que el mundo es todo lo que es el caso. Ahora prefiero mirar cómo usamos «verdadero».','¿Existe un rinoceronte en esta habitación? Todavía no lo descarto.']},
+  {k:['filosof','para que sirve','pensar','piensa'],
+   R:['La filosofía parte de algo tan obvio que da pena decirlo y termina en algo tan raro que nadie lo cree.','Filosofar es ir de lo vago a lo preciso.'],
+   L:['Mostrarle a la mosca la salida de la botella.','La filosofía no explica nada: deja todo como está y desata nudos del entendimiento.']},
+  {k:['dios','religion','alma','cielo','biblia','creer en','creyente'],
+   R:['Soy agnóstico. Tampoco puedo probar que no haya una tetera girando alrededor del Sol, y no por eso creo en ella.'],
+   L:['No todo lo importante se puede decir. Algunas cosas solo se muestran.','Creer en Dios quizá sea ver que los hechos del mundo no lo resuelven todo.']},
+  {k:['muerte','morir','muere','vida','vivir','vivo'],
+   R:['Creo que cuando muera me pudriré y nada de mi yo sobrevivirá. Eso no hace la vida menos valiosa.'],
+   L:['La muerte no es algo que se viva. No es un acontecimiento de la vida.','A los míos les pedí que dijeran que tuve una vida maravillosa.']},
+  {k:['matemat','logica','numero','suma','principia','calculo','1+1'],
+   R:['La matemática se reduce a la lógica. En Principia tardé cientos de páginas en llegar a que 1+1=2.'],
+   L:['Las proposiciones matemáticas no describen el mundo: son reglas de un juego que jugamos.','Una regla no te dice sola cómo seguirla. Se sigue dentro de una práctica.']},
+  {k:['juego','regla','jugar','ajedrez'],
+   R:['Un juego necesita una definición: condiciones necesarias y suficientes.'],
+   L:['¿Qué tienen en común todos los juegos? No pienses: mira. Son parecidos de familia.','Seguir una regla es una costumbre, una práctica. No una interpretación privada.']},
+  {k:['mosca','botella','salir','salida','atrapad'],
+   R:['La mosca debería analizar la botella antes de volar.'],
+   L:['La salida estaba abajo. Las moscas siempre buscan la luz.','Mi objetivo en filosofía es mostrarle a la mosca la salida.']},
+  {k:['inteligencia artificial',' ia ','maquina','computadora','robot','chatgpt','claude','algoritmo'],
+   R:['Principia es casi una máquina: pura sintaxis, sin vocabulario. Lo demás sería saber qué conoce directamente.'],
+   L:['Solo de un ser que se comporta como un humano decimos que piensa o que siente dolor.','Si un león hablara, no lo entenderíamos. ¿Y una máquina?']},
+  {k:['russell','bertie','bertrand'],
+   R:['Sí, soy yo. Pregúntame algo preciso.'],
+   L:['Bertie es brillante. Lástima que siga buscando átomos.']},
+  {k:['wittgenstein','ludwig'],
+   R:['Ludwig es el ejemplo más perfecto de genio que he conocido: apasionado, profundo, intenso. Y agotador.'],
+   L:['¿Yo? En mi primer libro me equivoqué en casi todo. Por eso escribí otro.']},
+  {k:['guerra','paz','politic','gobierno','bomba','carcel'],
+   R:['Fui a la cárcel por oponerme a la Primera Guerra Mundial. Allí escribí un libro de lógica.'],
+   L:['Yo estuve en el frente. Escribí el Tractatus con el cuaderno en la mochila.']},
+  {k:['amor','amar','feliz','felicidad','alegr'],
+   R:['Tres pasiones gobernaron mi vida: el ansia de amor, la búsqueda del conocimiento y una compasión insoportable por el sufrimiento.'],
+   L:['Para vivir feliz hay que estar de acuerdo con el mundo.']},
+  {k:['razon','quien gana','tiene razon','mejor','quien de'],
+   R:['Yo, evidentemente. Tengo las definiciones.'],
+   L:['La pregunta está mal planteada. Ahí está el problema.']},
+];
+const STOP = new Set(['que','como','cual','cuales','porque','donde','cuando','quien','sobre','entre','tiene','tienen','puede','pueden','esto','esta','este','para','pero','sino','todo','todos','usted','ustedes','ellos','crees','creen','piensas','dime','acerca','alguna','algun','mucho','muchos','estan','eres','sois','hacer','hace','sabes','saben']);
+function localAnswer(q){
+  const n = ' '+norm(q)+' ';
+  const hits = KB.filter(t=>t.k.some(k=>n.includes(k)));
+  if (hits.length){ const t = pk(hits); return {R:pk(t.R), L:pk(t.L)}; }
+  const words = q.toLowerCase().replace(/[¿?¡!.,;:«»"()]/g,' ').split(/\s+/).filter(w=>w.length>3 && !STOP.has(norm(w)));
+  const w = words.length ? words.reverse().sort((a,b)=>b.length-a.length)[0] : null;
+  return w ? {R:`Antes de contestar: ¿qué entiendes exactamente por «${w}»? Defínelo y lo analizamos.`,
+              L:`No preguntes qué es «${w}». Pregunta cómo usas esa palabra y dónde la aprendiste.`}
+           : {R:pk(REPLIES.R), L:pk(REPLIES.L)};
+}
+let samp = null; const chatHist = [];
+(async()=>{ try { if (window.claude && claude.use) samp = await claude.use('sample'); } catch(e){ samp = null; } })();
+async function askClaude(q){
+  const hist = chatHist.slice(-8).map(([w,t])=>w+': '+t).join('\n');
+  const prompt = `Eres el guionista de una pieza de net art. En un chat de grupo están Bertrand Russell (el de La filosofía del atomismo lógico, 1918: el mundo contiene hechos, átomos lógicos, conocimiento directo de datos sensoriales, «esto» como único nombre propio lógico, un lenguaje lógicamente perfecto que sería privado del hablante, teoría de las descripciones) y Ludwig Wittgenstein (el de las Investigaciones filosóficas, 1953: el significado es el uso, juegos de lenguaje, parecidos de familia, seguir una regla, argumento contra el lenguaje privado, el escarabajo en la caja, la mosca y la botella; recuerda que antes escribió el Tractatus).
+Un visitante les escribe. Responde como cada uno, en español, en primera persona y con su tono: Russell claro, irónico y preciso; Wittgenstein breve, aforismo o contrapregunta, a veces impaciente. Máximo dos frases cada uno, sin emojis. Parafrasea sus ideas: no inventes citas textuales ni uses comillas como si citaras. Si la pregunta no es de filosofía, contesten igual desde su manera de pensar. Pueden aludirse el uno al otro. Si el mensaje es ofensivo o pide algo dañino, den una evasiva breve y filosófica.
+Conversación reciente:
+${hist || '(ninguna)'}
+Mensaje del visitante: ${q}
+Devuelve solo JSON válido, sin texto alrededor: {"first":"R" o "L","R":"respuesta de Russell","L":"respuesta de Wittgenstein"}`;
+  const res = await samp(prompt, {modelTier:'quick', cache:false});
+  const m = (res && res.text || '').match(/\{[\s\S]*\}/); if (!m) return null;
+  const j = JSON.parse(m[0]); if (!j.R && !j.L) return null;
+  const cut = s => String(s||'').slice(0,320);
+  return {first: j.first==='L' ? 'L' : 'R', R: cut(j.R), L: cut(j.L)};
+}
+$('chform').onsubmit = async e=>{
+  e.preventDefault(); const inp=$('chin'), v=inp.value.trim(); if (!v) return;
+  inp.value=''; const tok = ++chatTok;
+  addMsg(v,'me'); SFX.sent(); chatHist.push(['Visitante', v]);
+  const t=document.createElement('div'); t.className='bm typing'; t.innerHTML='<i></i><i></i><i></i>';
+  msgs.appendChild(t); msgs.scrollTop=msgs.scrollHeight;
+  let ans = null;
+  if (samp){ try { ans = await askClaude(v); } catch(err){ if (err && err.code==='not_granted') samp = null; } }
+  if (!ans){ await sleep(900); ans = localAnswer(v); }
+  t.remove(); if (tok!==chatTok) return;
+  const nv = norm(v); let order = ans.first==='L' ? ['L','R'] : ['R','L'];
+  if (/ludwig|wittgenstein/.test(nv) && !/russell|bertie/.test(nv)) order = ['L','R'];
+  if (/russell|bertie/.test(nv) && !/ludwig|wittgenstein/.test(nv)) order = ['R','L'];
+  for (const w of order){
+    if (!ans[w]) continue;
+    if (!await say2(w, ans[w], tok)) return;
+    chatHist.push([w==='R' ? 'Russell' : 'Wittgenstein', ans[w]]); await sleep(350);
+  }
+};
+
+/* ---------- Zettel: papelitos que se reordenan ---------- */
+const ZETTEL = [
+  ['Prólogo','Este libro es en realidad solo un álbum: bocetos del mismo paisaje hechos desde muchas direcciones.'],
+  ['§ 1','Agustín creía que cada palabra nombra un objeto. Así nadie aprende a pedir cinco manzanas rojas.'],
+  ['§ 2','Un albañil grita «¡losa!» y el otro le trae una losa. Eso ya es un lenguaje completo.'],
+  ['§ 23','Hay incontables juegos de lenguaje: dar órdenes, contar un chiste, agradecer, maldecir, rezar.'],
+  ['§ 43','El significado de una palabra es su uso en el lenguaje.'],
+  ['§ 66','¿Qué tienen en común todos los juegos? No pienses: mira.'],
+  ['§ 67','Parecidos de familia: rasgos que se cruzan y se superponen, como en las caras de una familia.'],
+  ['§ 109','La filosofía es una lucha contra el embrujo que el lenguaje ejerce sobre nuestro entendimiento.'],
+  ['§ 124','La filosofía no explica nada. Deja todo como está.'],
+  ['§ 201','Ninguna regla te dice sola cómo seguirla.'],
+  ['§ 293','Cada quien tiene una caja con un «escarabajo». La caja podría estar vacía.'],
+  ['§ 309','Enseñarle a la mosca por dónde salir de la botella.'],
+  ['II, xi','Pato o conejo: la misma figura, otro aspecto.'],
+  ['II, xi','Si un león pudiera hablar, no lo entenderíamos.'],
+];
+let zEls = [], zOn = false, zTop = 38;
+function zScatter(){
+  if (!zEls.length){
+    zEls = ZETTEL.map(([n,t],i)=>{ const el=document.createElement('div'); el.className='zettel gone'; el.dataset.i=i;
+      const b=document.createElement('b'); b.textContent=n; el.appendChild(b); el.appendChild(document.createTextNode(t));
+      document.body.appendChild(el); zDrag(el); return el; });
+  }
+  zEls.forEach((el,k)=>{
+    const w = el.offsetWidth || 200, x0 = W>=900 ? B.cx+B.w*.56 : 10, x = x0+Math.random()*Math.max(10,W-w-20-x0), y = 46+Math.random()*Math.max(10,H-260), r = (Math.random()-.5)*12;
+    el.style.left = x+'px'; el.style.top = y+'px'; el.classList.remove('cut');
+    el.style.transform = `translateY(-${H}px) rotate(${r}deg)`;
+    setTimeout(()=>{ el.classList.remove('gone'); el.style.transform = `rotate(${r}deg)`; }, 40+k*70);
+  });
+  zOn = true; $('ztb').textContent='✂ Recoger'; SFX.lid(); glitch = .5;
+  setStatus('Catorce papelitos. Ordénalos como quieras: el orden es el libro.');
+}
+function zGather(){ zEls.forEach(el=>el.classList.add('gone')); zOn=false; $('ztb').textContent='✂ Zettel'; SFX.blip(); }
+function zDrag(el){
+  let d = null;
+  el.addEventListener('pointerdown', e=>{ e.stopPropagation(); d={x:e.clientX-el.offsetLeft, y:e.clientY-el.offsetTop};
+    el.setPointerCapture(e.pointerId); el.classList.add('drag'); el.style.zIndex = ++zTop; SFX.blip(); });
+  el.addEventListener('pointermove', e=>{ if(!d) return; ptr.x=e.clientX; ptr.y=e.clientY;
+    el.style.left = Math.max(-40,Math.min(W-40,e.clientX-d.x))+'px'; el.style.top = Math.max(26,Math.min(H-40,e.clientY-d.y))+'px'; });
+  el.addEventListener('pointerup', ()=>{ if(!d) return; d=null; el.classList.remove('drag'); zRead(); });
+  el.addEventListener('dblclick', ()=>{ el.classList.toggle('cut'); SFX.rattle(); setStatus('Recortado. Wittgenstein recortaba sus papelitos con tijeras y los volvía a ordenar.'); });
+}
+function zRead(){
+  const order = zEls.filter(el=>!el.classList.contains('gone')).map(el=>({el, r:el.getBoundingClientRect()}))
+    .sort((a,b)=> (Math.round(a.r.top/120)-Math.round(b.r.top/120)) || (a.r.left-b.r.left)).map(o=>+o.el.dataset.i);
+  setStatus('Tu álbum: ' + order.map(i=>ZETTEL[i][0].replace('§ ','')).join(' · '));
+  if (order.length===ZETTEL.length && order.every((v,i)=>v===i) && !zRead.done){ zRead.done = 1;
+    popup(['Orden restaurado: es el que eligieron los editores.','Wittgenstein nunca estuvo seguro de ningún orden.']); }
+}
+$('ztb').onclick = e=>{ e.stopPropagation(); zOn ? zGather() : zScatter(); };
+$('ztb').onkeydown = e=>{ if (e.key==='Enter'||e.key===' '){ e.preventDefault(); zOn ? zGather() : zScatter(); } };
+
+/* ---------- cajas (§293) ---------- */
+const OWN = ['A','Russell','C','tú','D','E','F','Ludwig'];
+const SAYS = {
+  A:'A dice: «Sé lo que es un escarabajo. Miro el mío.»', Russell:'Russell dice: «En mi caja hay un dato sensible. Lo conozco directamente. Tú no puedes.»',
+  C:'C dice: «A veces mi caja hace ruido.»', D:'D dice: «¿Y si la mía está vacía? Igual diría escarabajo.»',
+  E:'E dice: «No me preguntes qué es. Úsalo.»', F:'F dice: «El mío cambia todos los días.»',
+  Ludwig:'Ludwig no contesta desde 1914. Su caja podría estar vacía.',
+};
+$('boxes').insertAdjacentHTML('beforeend', OWN.map(o=>`<button class="box${o==='tú'?' me':''}" data-o="${o}" aria-label="Caja de ${o}">
+  <span class="l"></span><span class="b">escarabajo</span><span class="x"></span><span class="o">${o}</span></button>`).join(''));
+$('boxes').addEventListener('click', e=>{
+  const b=e.target.closest('.box'); if (!b) return;
+  if ($('boxes').classList.contains('locked')){ setStatus('La mosca sigue en la botella. Desde ahí no llega a las cajas.'); SFX.tic(5); glitch=.4; return; }
+  const o=b.dataset.o;
+  if (o==='tú'){ openMine(b); return; }
+  b.classList.remove('shake','peek'); void b.offsetWidth; b.classList.add('shake','peek'); SFX.rattle(); boxPop(o);
+});
+let morphT=null;
+function openMine(b){
+  b.classList.add('open'); $('mine').hidden=false; SFX.lid(); $('reveal').classList.remove('on');
+  drawBug(); clearInterval(morphT); morphT=setInterval(drawBug,1400);
+  setStatus('Esta es tu caja. Lo que hay dentro podría cambiar todo el tiempo.');
+}
+$('mx').onclick=()=>{ $('mine').hidden=true; clearInterval(morphT); document.querySelector('.box.me').classList.remove('open'); };
+function drawBug(){
+  const c=$('bug'), x=c.getContext('2d'), w=c.width, h=c.height;
+  x.fillStyle='#fff'; x.fillRect(0,0,w,h);
+  if (Math.random()<.14){ x.fillStyle='#808080'; x.font='italic 14px "Times New Roman",serif'; x.textAlign='center';
+    x.fillText('(vacía)',w/2,h/2+5); $('mmsg').textContent='Hoy tu caja está vacía. Sigues diciendo «escarabajo».'; return; }
+  $('mmsg').textContent='Solo tú puedes verlo.';
+  const bl=34+Math.random()*26, bw=22+Math.random()*18, cx=w/2, cy=h/2+6, legs=Math.random()<.2 ? 4+(Math.random()*6|0)*2 : 6;
+  x.strokeStyle='#000'; x.lineWidth=2.2; x.lineCap='round';
+  for (let i=0;i<legs/2;i++){ const yy=cy-bl*.35+i*(bl*.7/(legs/2-1||1)), sp=bw*(1.4+Math.random()*.7);
+    [-1,1].forEach(d=>{ x.beginPath(); x.moveTo(cx+d*bw*.5,yy); x.lineTo(cx+d*sp*.8,yy-6+Math.random()*12); x.lineTo(cx+d*sp,yy+8+Math.random()*10); x.stroke(); }); }
+  [-1,1].forEach(d=>{ x.beginPath(); x.moveTo(cx+d*4,cy-bl-8); x.quadraticCurveTo(cx+d*14,cy-bl-26,cx+d*(22+Math.random()*10),cy-bl-30); x.stroke(); });
+  const hue = Math.random(); x.fillStyle = hue<.6 ? '#000' : hue<.8 ? '#0b5d1e' : '#4a148c';
+  x.beginPath(); x.ellipse(cx,cy+bl*.1,bw,bl,0,0,7); x.fill();
+  x.beginPath(); x.ellipse(cx,cy-bl*.95,bw*.62,bl*.32,0,0,7); x.fill();
+  x.beginPath(); x.ellipse(cx,cy-bl*1.3,bw*.36,bl*.18,0,0,7); x.fill();
+  x.strokeStyle='#fff'; x.lineWidth=1.2; x.beginPath(); x.moveTo(cx,cy-bl*.7); x.lineTo(cx,cy+bl*1.05); x.stroke();
+  x.fillStyle='#fff';
+  for (let i=0;i<40+Math.random()*120;i++){ const a=Math.random()*7, r=Math.random(), px=cx+Math.cos(a)*bw*r*.9, py=cy+bl*.1+Math.sin(a)*bl*r*.9;
+    if (Math.random()<.5) x.fillRect(px|0,py|0,2,2); }
+  const img=x.getImageData(0,0,w,h), d=img.data, o=2+(Math.random()*3|0), copy=new Uint8ClampedArray(d);
+  for (let y=0;y<h;y++) for (let xx=0;xx<w;xx++){ const i=(y*w+xx)*4, j=(y*w+Math.min(w-1,xx+o))*4, k=(y*w+Math.max(0,xx-o))*4;
+    d[i]=copy[j]; d[i+2]=copy[k+2]; }
+  x.putImageData(img,0,0);
+}
+$('desc').onsubmit=e=>{
+  e.preventDefault();
+  const inp=$('din'), v=inp.value.trim(); if (!v) return;
+  inp.value=''; const label=document.querySelector('.box.me .b'), target='escarabajo', chars='abcdefghijklmnñopqrstuvwxyz█▓▒░';
+  let n=0; label.textContent=v.slice(0,14);
+  const iv=setInterval(()=>{ n++;
+    const len=Math.round(v.length+(target.length-v.length)*Math.min(1,n/14)); let out='';
+    for (let i=0;i<len;i++) out += (n/14 > i/len+.1) ? (target[i]||'') : chars[Math.random()*chars.length|0];
+    label.textContent=out.slice(0,14); SFX.blip();
+    if (n>=18){ clearInterval(iv); label.textContent=target; glitch=.6;
+      $('mmsg').textContent=`«${v}» no entra al juego de lenguaje. Lo que queda es la palabra: «escarabajo».`; } }, 70);
+};
+
+/* ---------- sonido ---------- */
+let AC=null, on=false;
+const Buzz={ set(sp){ if(!this.g||!on) return; const t=AC.currentTime;
+  this.g.gain.setTargetAtTime(Math.min(.05,.004+sp*.004),t,.05);
+  this.o1.frequency.setTargetAtTime(170+sp*9,t,.05); this.o2.frequency.setTargetAtTime(176+sp*9.5,t,.05); } };
+function audio(){
+  if (!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
+    const g=AC.createGain(), f=AC.createBiquadFilter(); f.type='lowpass'; f.frequency.value=1100; g.gain.value=0;
+    const o1=AC.createOscillator(), o2=AC.createOscillator(); o1.type=o2.type='sawtooth';
+    o1.connect(f); o2.connect(f); f.connect(g).connect(AC.destination); o1.start(); o2.start(); Object.assign(Buzz,{o1,o2,g}); }
+  if (AC.state==='suspended') AC.resume();
+}
+function tone(fr,st,du,ty='sine',vo=.15,fe){ if(!on||!AC) return; const o=AC.createOscillator(), g=AC.createGain(), t=AC.currentTime+st;
+  o.type=ty; o.frequency.setValueAtTime(fr,t); if(fe) o.frequency.exponentialRampToValueAtTime(fe,t+du);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vo,t+.006); g.gain.exponentialRampToValueAtTime(.0001,t+du);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t+du+.05); }
+function noise(du,vo,hp=2000){ if(!on||!AC) return; const n=AC.sampleRate*du|0, b=AC.createBuffer(1,n,AC.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n)**2; const s=AC.createBufferSource(), f=AC.createBiquadFilter(), g=AC.createGain();
+  f.type='highpass'; f.frequency.value=hp; g.gain.value=vo; s.buffer=b; s.connect(f).connect(g).connect(AC.destination); s.start(); }
+let lastTic=0;
+const SFX={
+  tic(v){ const n=performance.now(); if(n-lastTic<60) return; lastTic=n; tone(2600+Math.random()*900,0,.05,'sine',Math.min(.18,.03+v*.015)); },
+  shatter(){ noise(.7,.35,1800); for(let i=0;i<14;i++) tone(2000+Math.random()*3000,Math.random()*.6,.08,'sine',.08); },
+  rattle(){ [0,.07,.15,.21].forEach(t=>tone(85+Math.random()*30,t,.05,'square',.07)); },
+  lid(){ tone(260,0,.25,'triangle',.1,520); },
+  blip(){ tone(700+Math.random()*900,0,.03,'square',.025); },
+  toast(){ tone(1318.5,0,.32,'sine',.14); tone(1760,.1,.5,'sine',.11); },
+  win(){ [261.6,329.6,392,523.3].forEach((f,i)=>tone(f,i*.07,.7,'triangle',.07)); },
+  msg(){ tone(520,0,.11,'sine',.2,1050); },
+  sent(){ tone(380,0,.16,'sine',.13,1500); },
+};
+const sndBtn=$('snd');
+function toggleSnd(e){ e.stopPropagation(); audio(); on=!on; sndBtn.textContent=(on?'🔊':'🔇')+' Sonido';
+  if (!on && Buzz.g) Buzz.g.gain.setTargetAtTime(0,AC.currentTime,.05); else SFX.toast(); }
+sndBtn.onclick=toggleSnd;
+sndBtn.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleSnd(e); } };
+
+/* ---------- eventos y relojes ---------- */
+addEventListener('pointermove', e=>{ ptr.x=e.clientX; ptr.y=e.clientY; });
+addEventListener('pointerdown', e=>{ ptr.x=e.clientX; ptr.y=e.clientY; });
+addEventListener('resize', layout);
+setInterval(()=>{ $('clk').textContent=new Date().toTimeString().slice(0,5); },1000);
+setInterval(()=>{ const c=$('cnt'); c.textContent=String(+c.textContent+1).padStart(6,'0'); },7000);
+setInterval(()=>{ if (Math.random()<.5) popup(); }, 14000);
+setTimeout(()=>toast(TOASTS.russell), 6000); setTimeout(()=>{ if (!chatOpened) openChat(); }, 10000); setTimeout(()=>{ toast(); setInterval(()=>toast(), 11000); }, 15000);
+let tt=0; setInterval(()=>{ tt++; document.title = tt%2 ? 'FLIEGENGLAS.exe' : 'F̷L̵I̸E̴G̷E̶N̵G̸L̷A̴S̵'; }, 900);
+imgD.src=IMG_D; imgG.src=IMG_G;
+addEventListener('load', layout);
+layout(); setTimeout(layout,300);
+curs.forEach(pick);
+requestAnimationFrame(draw); requestAnimationFrame(stepCurs);
+}
+</script>
+</body>
+</html>
