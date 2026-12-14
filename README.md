@@ -41,7 +41,7 @@ python3 -m http.server
 
 ## Publicar con GitHub Pages
 
-En el repositorio: **Settings → Pages → Deploy from a branch → `main` / `(root)`**. La pieza quedará en `https://metafobian-code.github.io/wittegenstein/`.
+En el repositorio: **Settings → Pages → Deploy from a branch → `main` / `(root)`**. La pieza quedará en `https://metafobia.net/Wittgenstein/`.
 
 ## Archivos
 
