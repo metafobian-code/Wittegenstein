@@ -24,7 +24,7 @@ Pieza de net art sobre Ludwig Wittgenstein. Un retrato de 1929, tramado a 1 bit,
 | Clic en una caja | Solo se abre la tuya |
 | Escribir en el chat | Russell y Wittgenstein contestan |
 | ✂ Zettel | Aparecen los papelitos; arrástralos y haz doble clic para recortarlos |
-| 🔇 Sonido | Activa el zumbido, los golpes y las notificaciones |
+| 🔇 Sonido | Activa los golpes contra el vidrio, el estallido y las notificaciones |
 
 ### Sobre las respuestas del chat
 
